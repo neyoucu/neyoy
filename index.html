@@ -1026,6 +1026,21 @@
             state.lastLocalMutationTs = Date.now();
         }
 
+        function getPresetsSignature(list) {
+            try {
+                return JSON.stringify((list || []).map(p => ({
+                    id: String(p.id || ''),
+                    caption: String(p.caption || ''),
+                    tiktokUrl: String(p.tiktokUrl || ''),
+                    link5mb: String(p.link5mb || ''),
+                    linkXml: String(p.linkXml || ''),
+                    likes: Number(p.likes || 0)
+                })));
+            } catch (e) {
+                return '';
+            }
+        }
+
         async function syncFromCloud() {
             if (!NEYOY_CLOUD.url || !NEYOY_CLOUD.key) return;
             // Cooldown 6 detik agar polling tidak menimpa perubahan lokal yang baru disimpan
@@ -1057,9 +1072,13 @@
 
                     const cloudIds = new Set(cloudPresets.map(p => p.id));
                     const localUnsynced = state.presets.filter(p => !cloudIds.has(p.id));
-                    state.presets = localUnsynced.concat(cloudPresets);
-                    savePresetsLocal();
-                    renderAllViews();
+                    const nextPresets = localUnsynced.concat(cloudPresets);
+
+                    if (getPresetsSignature(nextPresets) !== getPresetsSignature(state.presets)) {
+                        state.presets = nextPresets;
+                        savePresetsLocal();
+                        renderAllViews();
+                    }
                 }
             } catch (e) {
                 // Jangan hapus preset lokal saat jaringan gagal
@@ -1341,7 +1360,7 @@
                 const label = p.caption || 'Preset Neyoy';
 
                 const mediaHtml = (parsed.type === 'embed')
-                    ? '<iframe src="https://www.tiktok.com/embed/v2/' + encodeURIComponent(parsed.id) + '" class="w-full h-full border-0 bg-slate-950" allow="encrypted-media; fullscreen" loading="lazy"></iframe>'
+                    ? '<iframe src="https://www.tiktok.com/embed/v2/' + encodeURIComponent(parsed.id) + '" class="w-full h-full border-0 bg-slate-950" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>'
                     : '<div class="w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 flex flex-col items-center justify-center p-6 text-center text-white">' +
                         '<div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-4">' +
                             '<svg class="w-8 h-8 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
