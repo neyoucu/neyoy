@@ -273,9 +273,8 @@
                         <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
                         </svg>
-                        <input id="search-input" type="text" oninput="renderSearchResults()" placeholder="Ketik judul, kategori, kode ID, atau link..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/85 border border-slate-200 focus:border-emerald-500 outline-none text-sm font-medium text-slate-900 placeholder:text-slate-400">
+                        <input id="search-input" type="text" oninput="renderSearchResults()" placeholder="Ketik caption, kode ID, atau link..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/85 border border-slate-200 focus:border-emerald-500 outline-none text-sm font-medium text-slate-900 placeholder:text-slate-400">
                     </div>
-                    <div id="search-category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-1"></div>
                 </div>
                 <div id="search-results" class="space-y-3 pb-6"></div>
             </div>
@@ -284,71 +283,90 @@
         <!-- TAB: PROFIL (IDENTITAS TETAP @neyoprst) -->
         <section id="tab-profile" class="tab-view hidden tab-scroll-area px-4 py-4">
             <div class="max-w-lg mx-auto space-y-4 pb-8">
-                <div class="glass-strong rounded-[28px] p-6 text-center space-y-4">
-                    <div class="mx-auto w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-emerald-500 to-sky-400 shadow-lg">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center">
-                            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="avatarBg" x1="0" y1="0" x2="120" y2="120">
-                                        <stop offset="0%" stop-color="#0f172a"/>
-                                        <stop offset="100%" stop-color="#334155"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="120" height="120" fill="url(#avatarBg)"/>
-                                <path d="M22 120C24 94 40 86 60 86C80 86 96 94 98 120H22Z" fill="#09090b"/>
-                                <path d="M46 90C51 101 69 101 74 90" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2"/>
-                                <rect x="52" y="75" width="16" height="15" rx="6" fill="#e5d5c5"/>
-                                <ellipse cx="60" cy="60" rx="22" ry="23" fill="#efe2d4"/>
-                                <ellipse cx="51" cy="60" rx="4.2" ry="4.8" fill="#1e293b"/>
-                                <circle cx="52.2" cy="58.5" r="1.4" fill="#ffffff"/>
-                                <ellipse cx="69" cy="60" rx="4.2" ry="4.8" fill="#1e293b"/>
-                                <circle cx="70.2" cy="58.5" r="1.4" fill="#ffffff"/>
-                                <rect x="65" y="67" width="8" height="3.5" rx="1.2" transform="rotate(-14 65 67)" fill="#d6bea7"/>
-                                <path d="M55 72C57.5 74 62.5 74 65 72" stroke="#52433a" stroke-width="1.8" stroke-linecap="round"/>
-                                <path d="M36 56L22 48L36 42L24 28L42 32L44 12L58 26L68 8L73 27L90 16L82 36L100 32L84 48L98 58L81 58C79 44 70 36 60 36C49 36 41 44 38 58L36 56Z" fill="#2c241d" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
-                            </svg>
+                <div class="glass-strong rounded-[32px] overflow-hidden">
+                    <!-- Layered frosted-glass creator banner -->
+                    <div class="relative h-24 bg-gradient-to-r from-emerald-500/25 via-sky-400/20 to-emerald-400/30 border-b border-white/70">
+                        <div class="absolute inset-0 backdrop-blur-md"></div>
+                        <div class="relative z-10 flex items-center justify-between px-4 pt-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-white text-[11px] font-extrabold text-emerald-700 shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Creator Official
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[10px] font-bold tracking-wide">
+                                Alight Motion
+                            </span>
                         </div>
                     </div>
 
-                    <div>
-                        <h2 class="font-extrabold text-xl text-slate-900">Neyoy</h2>
-                        <p class="text-sm font-bold text-emerald-700">@neyoprst</p>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed max-w-xs mx-auto">
-                            Kreator preset Alight Motion Jedag Jedug. Semua preset 5 MB &amp; XML dibagikan langsung lewat sini.
-                        </p>
-                    </div>
+                    <div class="px-5 pb-6 -mt-12 text-center space-y-4 relative z-10">
+                        <div class="mx-auto w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-sky-400 shadow-xl ring-4 ring-white/80">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center">
+                                <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="avatarBg" x1="0" y1="0" x2="120" y2="120">
+                                            <stop offset="0%" stop-color="#0f172a"/>
+                                            <stop offset="100%" stop-color="#334155"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="120" height="120" fill="url(#avatarBg)"/>
+                                    <path d="M22 120C24 94 40 86 60 86C80 86 96 94 98 120H22Z" fill="#09090b"/>
+                                    <path d="M46 90C51 101 69 101 74 90" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2"/>
+                                    <rect x="52" y="75" width="16" height="15" rx="6" fill="#e5d5c5"/>
+                                    <ellipse cx="60" cy="60" rx="22" ry="23" fill="#efe2d4"/>
+                                    <ellipse cx="51" cy="60" rx="4.2" ry="4.8" fill="#1e293b"/>
+                                    <circle cx="52.2" cy="58.5" r="1.4" fill="#ffffff"/>
+                                    <ellipse cx="69" cy="60" rx="4.2" ry="4.8" fill="#1e293b"/>
+                                    <circle cx="70.2" cy="58.5" r="1.4" fill="#ffffff"/>
+                                    <rect x="65" y="67" width="8" height="3.5" rx="1.2" transform="rotate(-14 65 67)" fill="#d6bea7"/>
+                                    <path d="M55 72C57.5 74 62.5 74 65 72" stroke="#52433a" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M36 56L22 48L36 42L24 28L42 32L44 12L58 26L68 8L73 27L90 16L82 36L100 32L84 48L98 58L81 58C79 44 70 36 60 36C49 36 41 44 38 58L36 56Z" fill="#2c241d" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
 
-                    <div class="grid grid-cols-3 gap-2 pt-1">
-                        <a href="https://www.instagram.com/reiiramdanii_?knvt=NnlpYm8xaGR5eG45" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-2.5 px-2 bg-white/85 border border-slate-200 flex flex-col items-center gap-1 hover:border-emerald-400">
-                            <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                                <circle cx="12" cy="12" r="4"/>
-                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                            </svg>
-                            <span class="text-[11px] font-bold text-slate-800">Instagram</span>
-                        </a>
-                        <a href="https://www.tiktok.com/@neyoprst?_r=1&_t=ZS-9CW0nScjE4V" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-2.5 px-2 bg-white/85 border border-slate-200 flex flex-col items-center gap-1 hover:border-emerald-400">
-                            <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13"/>
-                                <circle cx="6" cy="18" r="3"/>
-                                <circle cx="18" cy="16" r="3"/>
-                            </svg>
-                            <span class="text-[11px] font-bold text-slate-800">TikTok</span>
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029Vb9f13JCBtxGemtHFS2b" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-2.5 px-2 bg-emerald-50 border border-emerald-200 flex flex-col items-center gap-1 hover:bg-emerald-100">
-                            <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                            </svg>
-                            <span class="text-[11px] font-bold text-emerald-800">Saluran WA</span>
-                        </a>
+                        <div>
+                            <h2 class="font-extrabold text-xl text-slate-900 tracking-tight">Neyoy</h2>
+                            <p class="text-sm font-bold text-emerald-700">@neyoprst</p>
+                            <p class="text-xs text-slate-600 mt-2 leading-relaxed max-w-xs mx-auto">
+                                Kreator preset Alight Motion Jedag Jedug. Preset 5 MB &amp; XML siap pakai langsung dari feed.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 pt-1">
+                            <a href="https://www.instagram.com/reiiramdanii_?knvt=NnlpYm8xaGR5eG45" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-3 px-2 bg-white/90 border border-slate-200/90 shadow-sm flex flex-col items-center gap-1 hover:border-emerald-400 hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                                </svg>
+                                <span class="text-[11px] font-bold text-slate-800">Instagram</span>
+                            </a>
+                            <a href="https://www.tiktok.com/@neyoprst?_r=1&_t=ZS-9CW0nScjE4V" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-3 px-2 bg-white/90 border border-slate-200/90 shadow-sm flex flex-col items-center gap-1 hover:border-emerald-400 hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13"/>
+                                    <circle cx="6" cy="18" r="3"/>
+                                    <circle cx="18" cy="16" r="3"/>
+                                </svg>
+                                <span class="text-[11px] font-bold text-slate-800">TikTok</span>
+                            </a>
+                            <a href="https://whatsapp.com/channel/0029Vb9f13JCBtxGemtHFS2b" target="_blank" rel="noopener noreferrer" class="btn-press rounded-2xl py-3 px-2 bg-emerald-50/95 border border-emerald-200 shadow-sm flex flex-col items-center gap-1 hover:bg-emerald-100 hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
+                                <span class="text-[11px] font-bold text-emerald-800">Saluran WA</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Daftar Video Saya -->
-                <div class="glass-strong rounded-[28px] p-4 space-y-3">
+                <div class="glass-strong rounded-[30px] p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-extrabold text-base text-slate-900">Video Saya (<span id="profile-count">0</span>)</h3>
-                        <button onclick="requireAdmin(openAddPresetModal)" class="btn-press text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500 text-white flex items-center gap-1.5 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-extrabold text-base text-slate-900">Video Saya</h3>
+                            <span id="profile-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">0</span>
+                        </div>
+                        <button onclick="requireAdmin(openAddPresetModal)" class="btn-press text-xs font-bold px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center gap-1.5 shadow-sm shadow-emerald-500/25">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                             </svg>
@@ -528,22 +546,8 @@
             <form id="add-preset-form" onsubmit="saveNewPreset(event)" class="space-y-3">
                 <input id="pf-edit-id" type="hidden" value="">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Preset *</label>
-                    <input id="pf-title" type="text" required placeholder="Contoh: JJ Slowmo Smooth" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Preset</label>
-                    <select id="pf-category" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm text-slate-800">
-                        <option value="Jedag Jedug">Jedag Jedug</option>
-                        <option value="Slowmo">Slowmo</option>
-                        <option value="Velocity">Velocity</option>
-                        <option value="Beat Sync">Beat Sync</option>
-                        <option value="Lainnya">Lainnya</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Caption (opsional)</label>
-                    <textarea id="pf-caption" rows="2" placeholder="Catatan singkat preset..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm"></textarea>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Caption</label>
+                    <textarea id="pf-caption" rows="2" placeholder="Tulis caption preset..." class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 outline-none text-sm"></textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Link Video TikTok *</label>
@@ -608,28 +612,7 @@
                 </form>
             </div>
 
-            <!-- 3. Sinkronisasi Cloud Supabase -->
-            <div class="rounded-2xl bg-white/80 border border-slate-200 p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-bold text-slate-900">Sinkronisasi Cloud (Supabase)</p>
-                        <p id="cloud-status-text" class="text-[11px] text-slate-500">Mode Lokal (belum terhubung)</p>
-                    </div>
-                    <button onclick="syncFromCloud(true)" class="btn-press px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">
-                        Sinkron
-                    </button>
-                </div>
-                <div class="space-y-2">
-                    <input id="supa-url" type="url" placeholder="Project URL (https://xxx.supabase.co)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs outline-none focus:border-emerald-500">
-                    <input id="supa-key" type="text" placeholder="Anon Public Key" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs outline-none focus:border-emerald-500">
-                    <div class="flex gap-2">
-                        <button onclick="saveCloudConfig()" class="btn-press flex-1 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold">Simpan Cloud</button>
-                        <button onclick="copySupabaseSQL()" class="btn-press flex-1 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">Salin SQL Tabel</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. Kelola Data (Khusus Admin) -->
+            <!-- 3. Kelola Data (Khusus Admin) -->
             <div class="rounded-2xl bg-white/80 border border-slate-200 p-4 space-y-2.5">
                 <p class="text-sm font-bold text-slate-900">Kelola Data (Admin)</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -642,7 +625,7 @@
                 </button>
             </div>
 
-            <p class="text-center text-[11px] text-slate-400">Neyoy v2.2 — Preset Alight Motion</p>
+            <p class="text-center text-[11px] text-slate-400">Neyoy v2.4 — Preset Alight Motion</p>
         </div>
     </div>
 
@@ -651,13 +634,11 @@
         // KONSTANTA & STORAGE HELPER AMAN (try/catch)
         // ============================================================
         const STORAGE_KEYS = {
-            presets: 'neyoy_presets_v2',
+            presets: 'neyoy_presets_v1',
             likes: 'neyoy_likes_v2',
             autoEmbed: 'neyoy_auto_embed_v2',
-            adminPass: 'neyoy_admin_pass_v2',
-            supaUrl: 'neyoy_supa_url_v2',
-            supaKey: 'neyoy_supa_key_v2',
-            adminSession: 'neyoy_admin_unlocked_v2',
+            adminPass: 'neyoy_admin_password',
+            adminSession: 'neyoy_admin_logged_in',
             socialFollowed: 'neyoy_social_followed',
             socialClicked: 'neyoy_social_clicked'
         };
@@ -668,24 +649,6 @@
             key: 'sb_publishable_cmycjs7XiDjXlMsU_Gma5g_3su9sTMM',
             table: 'presets'
         };
-        const PRESET_CATEGORIES = ['Semua', 'Jedag Jedug', 'Slowmo', 'Velocity', 'Beat Sync', 'Lainnya'];
-        const SUPABASE_SQL = [
-            'create table if not exists public.presets (',
-            '  id text primary key,',
-            '  title text not null,',
-            "  category text default 'Jedag Jedug',",
-            "  caption text default '',",
-            '  tiktok_url text not null,',
-            "  link_5mb text default '',",
-            "  link_xml text default '',",
-            '  created_at timestamptz default now()',
-            ');',
-            'alter table public.presets enable row level security;',
-            'create policy "Public read presets" on public.presets for select using (true);',
-            'create policy "Public insert presets" on public.presets for insert with check (true);',
-            'create policy "Public update presets" on public.presets for update using (true);',
-            'create policy "Public delete presets" on public.presets for delete using (true);'
-        ].join('\n');
 
         function safeGetLocal(key, fallback) {
             try {
@@ -730,20 +693,18 @@
         // ============================================================
         const state = {
             tab: 'home',
-            searchCategory: 'Semua',
             presets: safeParseJSON(safeGetLocal(STORAGE_KEYS.presets, '[]'), []),
             likedIds: safeParseJSON(safeGetLocal(STORAGE_KEYS.likes, '[]'), []),
             autoEmbed: safeGetLocal(STORAGE_KEYS.autoEmbed, 'true') !== 'false',
             adminPass: safeGetLocal(STORAGE_KEYS.adminPass, DEFAULT_ADMIN_PASS),
-            isAdmin: safeGetSession(STORAGE_KEYS.adminSession) === 'true',
-            supaUrl: safeGetLocal(STORAGE_KEYS.supaUrl, NEYOY_CLOUD.url) || NEYOY_CLOUD.url,
-            supaKey: safeGetLocal(STORAGE_KEYS.supaKey, NEYOY_CLOUD.key) || NEYOY_CLOUD.key,
+            isAdmin: safeGetLocal(STORAGE_KEYS.adminSession, 'false') === 'true',
             socialFollowed: safeGetLocal(STORAGE_KEYS.socialFollowed, 'false') === 'true',
             socialClicked: safeParseJSON(safeGetLocal(STORAGE_KEYS.socialClicked, '{}'), {}),
             pendingAdminAction: null,
             syncChannel: null,
             pollTimer: null,
-            loaderTimer: null
+            loaderTimer: null,
+            lastLocalMutationTs: 0
         };
 
         // ============================================================
@@ -859,7 +820,6 @@
             }
             if (id === 'settings-modal') {
                 updateAdminUI();
-                updateCloudUI();
                 updateAutoEmbedUI();
             }
         }
@@ -987,7 +947,7 @@
             const val = inp ? inp.value : '';
             if (val === state.adminPass) {
                 state.isAdmin = true;
-                safeSetSession(STORAGE_KEYS.adminSession, 'true');
+                safeSetLocal(STORAGE_KEYS.adminSession, 'true');
                 closeModal('admin-login-modal');
                 updateAdminUI();
                 renderAllViews();
@@ -1003,7 +963,7 @@
         function handleAdminToggleBtn() {
             if (state.isAdmin) {
                 state.isAdmin = false;
-                safeRemoveSession(STORAGE_KEYS.adminSession);
+                safeRemoveLocal(STORAGE_KEYS.adminSession);
                 updateAdminUI();
                 renderAllViews();
                 showToast('Keluar dari Mode Admin', 'info');
@@ -1074,53 +1034,21 @@
         }
 
         function isCloudConfigured() {
-            return Boolean((state.supaUrl || NEYOY_CLOUD.url) && (state.supaKey || NEYOY_CLOUD.key));
+            return Boolean(NEYOY_CLOUD.url && NEYOY_CLOUD.key);
         }
 
-        function updateCloudUI() {
-            const urlInp = document.getElementById('supa-url');
-            const keyInp = document.getElementById('supa-key');
-            const status = document.getElementById('cloud-status-text');
-            if (urlInp) urlInp.value = state.supaUrl || NEYOY_CLOUD.url;
-            if (keyInp) keyInp.value = state.supaKey || NEYOY_CLOUD.key;
-            if (status) {
-                status.textContent = isCloudConfigured()
-                    ? 'Terhubung ke Supabase Cloud (' + (NEYOY_CLOUD.table || 'presets') + ')'
-                    : 'Mode Lokal (belum terhubung)';
-                status.className = isCloudConfigured()
-                    ? 'text-[11px] text-emerald-700 font-semibold'
-                    : 'text-[11px] text-slate-500';
-            }
-        }
-
-        function saveCloudConfig() {
-            const urlInp = document.getElementById('supa-url');
-            const keyInp = document.getElementById('supa-key');
-            state.supaUrl = (urlInp ? urlInp.value.trim().replace(/\/+$/, '') : '') || NEYOY_CLOUD.url;
-            state.supaKey = (keyInp ? keyInp.value.trim() : '') || NEYOY_CLOUD.key;
-            safeSetLocal(STORAGE_KEYS.supaUrl, state.supaUrl);
-            safeSetLocal(STORAGE_KEYS.supaKey, state.supaKey);
-            updateCloudUI();
-            if (isCloudConfigured()) {
-                showToast('Konfigurasi cloud disimpan', 'success');
-                syncFromCloud(true);
-            } else {
-                showToast('Kembali ke mode lokal', 'info');
-            }
-        }
-
-        function copySupabaseSQL() {
-            copyText(SUPABASE_SQL);
-            showToast('SQL tabel presets disalin', 'success');
+        function markLocalMutation() {
+            state.lastLocalMutationTs = Date.now();
         }
 
         async function syncFromCloud(showNotif) {
-            if (!isCloudConfigured()) {
-                if (showNotif) showToast('Isi URL & Anon Key Supabase dulu', 'info');
+            if (!isCloudConfigured()) return;
+            // Cooldown agar polling tidak menimpa perubahan lokal yang baru saja disimpan
+            if (Date.now() - state.lastLocalMutationTs < 6000) {
                 return;
             }
-            const baseUrl = (state.supaUrl || NEYOY_CLOUD.url).replace(/\/+$/, '');
-            const apiKey = state.supaKey || NEYOY_CLOUD.key;
+            const baseUrl = NEYOY_CLOUD.url.replace(/\/+$/, '');
+            const apiKey = NEYOY_CLOUD.key;
             const table = NEYOY_CLOUD.table || 'presets';
             try {
                 const res = await fetch(baseUrl + '/rest/v1/' + table + '?select=*&order=created_at.desc', {
@@ -1131,17 +1059,23 @@
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const rows = await res.json();
-                if (Array.isArray(rows)) {
-                    state.presets = rows.map(r => ({
+                if (!Array.isArray(rows)) return;
+                // Jangan pernah menimpa preset lokal dengan array kosong [] dari cloud
+                if (rows.length === 0 && state.presets.length > 0) return;
+
+                if (rows.length > 0) {
+                    const cloudPresets = rows.map(r => ({
                         id: r.id,
-                        title: r.title || 'Preset',
-                        category: r.category || 'Jedag Jedug',
-                        caption: r.caption || '',
+                        caption: r.caption || r.title || '',
                         tiktokUrl: r.tiktok_url || '',
                         link5mb: r.link_5mb || '',
                         linkXml: r.link_xml || '',
                         createdAt: r.created_at || new Date().toISOString()
                     }));
+
+                    const cloudIds = new Set(cloudPresets.map(p => p.id));
+                    const localUnsynced = state.presets.filter(p => !cloudIds.has(p.id));
+                    state.presets = localUnsynced.concat(cloudPresets);
                     savePresetsLocal();
                     renderAllViews();
                     if (showNotif) showToast('Data cloud tersinkron', 'success');
@@ -1153,9 +1087,10 @@
 
         async function pushPresetCloud(preset) {
             if (!isCloudConfigured()) return;
-            const baseUrl = (state.supaUrl || NEYOY_CLOUD.url).replace(/\/+$/, '');
-            const apiKey = state.supaKey || NEYOY_CLOUD.key;
+            const baseUrl = NEYOY_CLOUD.url.replace(/\/+$/, '');
+            const apiKey = NEYOY_CLOUD.key;
             const table = NEYOY_CLOUD.table || 'presets';
+            const label = preset.caption || 'Preset Neyoy';
             try {
                 await fetch(baseUrl + '/rest/v1/' + table, {
                     method: 'POST',
@@ -1167,8 +1102,7 @@
                     },
                     body: JSON.stringify({
                         id: preset.id,
-                        title: preset.title,
-                        category: preset.category || 'Jedag Jedug',
+                        title: label,
                         caption: preset.caption,
                         tiktok_url: preset.tiktokUrl,
                         link_5mb: preset.link5mb,
@@ -1181,9 +1115,10 @@
 
         async function updatePresetCloud(preset) {
             if (!isCloudConfigured()) return;
-            const baseUrl = (state.supaUrl || NEYOY_CLOUD.url).replace(/\/+$/, '');
-            const apiKey = state.supaKey || NEYOY_CLOUD.key;
+            const baseUrl = NEYOY_CLOUD.url.replace(/\/+$/, '');
+            const apiKey = NEYOY_CLOUD.key;
             const table = NEYOY_CLOUD.table || 'presets';
+            const label = preset.caption || 'Preset Neyoy';
             try {
                 await fetch(baseUrl + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(preset.id), {
                     method: 'PATCH',
@@ -1194,8 +1129,7 @@
                         Prefer: 'return=representation'
                     },
                     body: JSON.stringify({
-                        title: preset.title,
-                        category: preset.category || 'Jedag Jedug',
+                        title: label,
                         caption: preset.caption,
                         tiktok_url: preset.tiktokUrl,
                         link_5mb: preset.link5mb,
@@ -1207,8 +1141,8 @@
 
         async function deletePresetCloud(id) {
             if (!isCloudConfigured()) return;
-            const baseUrl = (state.supaUrl || NEYOY_CLOUD.url).replace(/\/+$/, '');
-            const apiKey = state.supaKey || NEYOY_CLOUD.key;
+            const baseUrl = NEYOY_CLOUD.url.replace(/\/+$/, '');
+            const apiKey = NEYOY_CLOUD.key;
             const table = NEYOY_CLOUD.table || 'presets';
             try {
                 await fetch(baseUrl + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), {
@@ -1239,7 +1173,6 @@
             const form = document.getElementById('add-preset-form');
             if (form) form.reset();
             document.getElementById('pf-edit-id').value = '';
-            document.getElementById('pf-category').value = 'Jedag Jedug';
             document.getElementById('preset-modal-title').textContent = 'Tambah Preset Baru';
             document.getElementById('preset-modal-submit').textContent = 'Simpan Preset';
             updateTikTokStatus();
@@ -1251,9 +1184,7 @@
                 const p = state.presets.find(x => x.id === id);
                 if (!p) return;
                 document.getElementById('pf-edit-id').value = p.id;
-                document.getElementById('pf-title').value = p.title || '';
-                document.getElementById('pf-category').value = p.category || 'Jedag Jedug';
-                document.getElementById('pf-caption').value = p.caption || '';
+                document.getElementById('pf-caption').value = p.caption || p.title || '';
                 document.getElementById('pf-tiktok').value = p.tiktokUrl || '';
                 document.getElementById('pf-5mb').value = p.link5mb || '';
                 document.getElementById('pf-xml').value = p.linkXml || '';
@@ -1271,8 +1202,6 @@
                 return;
             }
             const editId = document.getElementById('pf-edit-id').value.trim();
-            const title = document.getElementById('pf-title').value.trim();
-            const category = document.getElementById('pf-category').value || 'Jedag Jedug';
             const caption = document.getElementById('pf-caption').value.trim();
             const tiktokUrl = document.getElementById('pf-tiktok').value.trim();
             const link5mb = document.getElementById('pf-5mb').value.trim();
@@ -1291,14 +1220,13 @@
                 const idx = state.presets.findIndex(x => x.id === editId);
                 if (idx >= 0) {
                     const updated = Object.assign({}, state.presets[idx], {
-                        title: title,
-                        category: category,
                         caption: caption,
                         tiktokUrl: tiktokUrl,
                         link5mb: link5mb,
                         linkXml: linkXml
                     });
                     state.presets[idx] = updated;
+                    markLocalMutation();
                     savePresetsLocal();
                     notifyBroadcast();
                     document.getElementById('add-preset-form').reset();
@@ -1306,7 +1234,7 @@
                     updateTikTokStatus();
                     closeModal('add-preset-modal');
                     renderAllViews();
-                    showToast('Preset berhasil diperbarui', 'success');
+                    showToast('Preset tersimpan!', 'success');
                     updatePresetCloud(updated);
                 }
                 return;
@@ -1314,8 +1242,6 @@
 
             const newPreset = {
                 id: 'ny_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                title: title,
-                category: category,
                 caption: caption,
                 tiktokUrl: tiktokUrl,
                 link5mb: link5mb,
@@ -1324,6 +1250,7 @@
             };
 
             state.presets.unshift(newPreset);
+            markLocalMutation();
             savePresetsLocal();
             notifyBroadcast();
             document.getElementById('add-preset-form').reset();
@@ -1331,13 +1258,14 @@
             closeModal('add-preset-modal');
             renderAllViews();
             switchTab('home');
-            showToast('Preset berhasil ditambahkan', 'success');
+            showToast('Preset tersimpan!', 'success');
             pushPresetCloud(newPreset);
         }
 
         function deletePreset(id) {
             requireAdmin(() => {
                 state.presets = state.presets.filter(p => p.id !== id);
+                markLocalMutation();
                 savePresetsLocal();
                 notifyBroadcast();
                 renderAllViews();
@@ -1361,7 +1289,8 @@
         function sharePreset(id) {
             const p = state.presets.find(x => x.id === id);
             if (!p) return;
-            const lines = ['Preset Alight Motion: ' + p.title];
+            const label = p.caption || p.title || 'Preset Neyoy';
+            const lines = ['Preset Alight Motion: ' + label];
             if (p.link5mb) lines.push('5 MB: ' + p.link5mb);
             if (p.linkXml) lines.push('XML: ' + p.linkXml);
             lines.push('TikTok: ' + p.tiktokUrl);
@@ -1372,7 +1301,7 @@
         function openUsePresetModal(id) {
             const p = state.presets.find(x => x.id === id);
             if (!p) return;
-            document.getElementById('use-preset-subtitle').textContent = p.title;
+            document.getElementById('use-preset-subtitle').textContent = p.caption || p.title || 'Preset Neyoy';
             const box = document.getElementById('use-preset-options');
             box.innerHTML = '';
 
@@ -1447,6 +1376,7 @@
                 const safeId = escapeHtml(p.id);
                 const parsed = parseTikTokUrl(p.tiktokUrl);
                 const liked = state.likedIds.includes(p.id);
+                const label = p.caption || p.title || 'Preset Neyoy';
 
                 const mediaHtml = (parsed.type === 'embed' && state.autoEmbed)
                     ? '<iframe src="https://www.tiktok.com/embed/v2/' + encodeURIComponent(parsed.id) + '" class="w-full h-full border-0 bg-slate-950" allow="encrypted-media; fullscreen" loading="lazy"></iframe>'
@@ -1458,7 +1388,7 @@
                             '</svg>' +
                         '</div>' +
                         '<p class="text-xs font-semibold text-emerald-200 uppercase tracking-wider mb-1">' + (parsed.type === 'short' ? 'Link Pendek TikTok' : 'Pratinjau Video TikTok') + '</p>' +
-                        '<p class="text-sm font-bold max-w-[240px] mb-4">' + escapeHtml(p.title) + '</p>' +
+                        '<p class="text-sm font-bold max-w-[240px] mb-4">' + escapeHtml(label) + '</p>' +
                         '<a href="' + escapeHtml(p.tiktokUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-2 rounded-full bg-white text-slate-900 text-xs font-bold">Tonton di TikTok</a>' +
                       '</div>';
 
@@ -1478,7 +1408,6 @@
                             '<div class="video-gradient-overlay absolute inset-0 pointer-events-none"></div>' +
                             '<div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">' +
                                 '<span class="px-3 py-1 rounded-full bg-slate-900/55 backdrop-blur-md text-white text-[11px] font-bold">@neyoprst</span>' +
-                                (p.category ? '<span class="px-2.5 py-1 rounded-full bg-emerald-500/85 backdrop-blur-md text-white text-[10px] font-bold">' + escapeHtml(p.category) + '</span>' : '') +
                             '</div>' +
                             '<div class="absolute right-3 bottom-24 flex flex-col items-center gap-3 z-10">' +
                                 '<button onclick="toggleLike(\'' + safeId + '\')" title="Suka" class="btn-press w-12 h-12 rounded-full bg-slate-900/55 backdrop-blur-md text-white flex items-center justify-center">' +
@@ -1500,8 +1429,7 @@
                             '</div>' +
                             '<div class="absolute left-3 right-16 bottom-4 z-10 space-y-2 text-white">' +
                                 '<div>' +
-                                    '<h3 class="font-extrabold text-base leading-snug drop-shadow">' + escapeHtml(p.title) + '</h3>' +
-                                    (p.caption ? '<p class="text-xs text-slate-200 line-clamp-2 mt-0.5 drop-shadow">' + escapeHtml(p.caption) + '</p>' : '') +
+                                    '<p class="text-sm font-bold text-white leading-snug line-clamp-2 drop-shadow">' + escapeHtml(label) + '</p>' +
                                 '</div>' +
                                 '<button onclick="openUsePresetModal(\'' + safeId + '\')" class="btn-press w-full py-2.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-950/30 flex items-center justify-center gap-2">' +
                                     '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>' +
@@ -1514,33 +1442,15 @@
             }).join('');
         }
 
-        function setSearchCategory(cat) {
-            state.searchCategory = cat;
-            renderSearchResults();
-        }
-
-        function renderSearchCategoryChips() {
-            const wrap = document.getElementById('search-category-chips');
-            if (!wrap) return;
-            wrap.innerHTML = PRESET_CATEGORIES.map(cat => {
-                const active = state.searchCategory === cat;
-                return '<button onclick="setSearchCategory(\'' + escapeHtml(cat) + '\')" class="btn-press shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold border transition-colors ' +
-                    (active ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm' : 'bg-white/80 border-slate-200 text-slate-600 hover:border-emerald-300') +
-                    '">' + escapeHtml(cat) + '</button>';
-            }).join('');
-        }
-
         function renderSearchResults() {
-            renderSearchCategoryChips();
             const box = document.getElementById('search-results');
             const inp = document.getElementById('search-input');
             if (!box) return;
             const q = (inp ? inp.value : '').trim().toLowerCase();
             const list = state.presets.filter(p => {
-                const pCat = p.category || 'Jedag Jedug';
-                if (state.searchCategory !== 'Semua' && pCat !== state.searchCategory) return false;
                 if (!q) return true;
-                return (p.id + ' ' + p.title + ' ' + pCat + ' ' + p.caption + ' ' + p.tiktokUrl).toLowerCase().includes(q);
+                const label = p.caption || p.title || '';
+                return (p.id + ' ' + label + ' ' + p.tiktokUrl).toLowerCase().includes(q);
             });
 
             if (list.length === 0) {
@@ -1553,9 +1463,8 @@
             box.innerHTML = list.map(p => (
                 '<div class="glass-strong rounded-3xl p-4 flex items-center justify-between gap-3">' +
                     '<div class="min-w-0">' +
-                        '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">' + escapeHtml(p.category || 'Jedag Jedug') + '</span>' +
-                        '<h4 class="font-bold text-sm text-slate-900 truncate mt-1">' + escapeHtml(p.title) + '</h4>' +
-                        '<p class="text-xs text-slate-500 truncate mt-0.5">' + escapeHtml(p.caption || p.tiktokUrl) + '</p>' +
+                        '<h4 class="font-bold text-sm text-slate-900 truncate">' + escapeHtml(p.caption || p.title || 'Preset Neyoy') + '</h4>' +
+                        '<p class="text-xs text-slate-500 truncate mt-0.5">' + escapeHtml(p.tiktokUrl) + '</p>' +
                     '</div>' +
                     '<button onclick="openUsePresetModal(\'' + escapeHtml(p.id) + '\')" class="btn-press shrink-0 px-3.5 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold">Pakai</button>' +
                 '</div>'
@@ -1575,6 +1484,7 @@
 
             grid.innerHTML = state.presets.map(p => {
                 const safeId = escapeHtml(p.id);
+                const label = p.caption || p.title || 'Preset Neyoy';
                 const formatLabel = (p.link5mb ? '5 MB' : '') + (p.link5mb && p.linkXml ? ' / ' : '') + (p.linkXml ? 'XML' : '');
                 const adminBtns = state.isAdmin
                     ? '<div class="flex gap-1.5">' +
@@ -1584,11 +1494,10 @@
                     : '';
 
                 return (
-                    '<div class="rounded-2xl bg-white/90 border border-slate-200 p-3 flex flex-col justify-between gap-3">' +
+                    '<div class="rounded-2xl bg-white/95 border border-slate-200/90 p-3.5 flex flex-col justify-between gap-3 shadow-sm hover:border-emerald-300 transition-colors">' +
                         '<div class="space-y-1">' +
-                            '<span class="inline-block text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">' + escapeHtml(p.category || 'Jedag Jedug') + '</span>' +
-                            '<p class="font-bold text-xs text-slate-900 line-clamp-2">' + escapeHtml(p.title) + '</p>' +
-                            '<p class="text-[10px] text-slate-500 truncate">' + escapeHtml(formatLabel) + '</p>' +
+                            '<p class="font-bold text-xs text-slate-900 line-clamp-2 leading-snug">' + escapeHtml(label) + '</p>' +
+                            '<p class="text-[10px] font-semibold text-emerald-700 truncate">' + escapeHtml(formatLabel) + '</p>' +
                         '</div>' +
                         '<div class="flex flex-col gap-1.5">' +
                             '<button onclick="openUsePresetModal(\'' + safeId + '\')" class="btn-press w-full py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-bold">Pakai</button>' +
@@ -1680,7 +1589,6 @@
         // ============================================================
         function initApp() {
             try { updateAdminUI(); } catch (e) {}
-            try { updateCloudUI(); } catch (e) {}
             try { updateAutoEmbedUI(); } catch (e) {}
             try { updateSocialChecksUI(); } catch (e) {}
             try { initBroadcastChannel(); } catch (e) {}
